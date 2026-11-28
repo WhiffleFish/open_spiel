@@ -73,6 +73,23 @@ target_link_libraries(open_spiel_all_games INTERFACE
 add_library(open_spiel::all_games ALIAS open_spiel_all_games)
 set_property(GLOBAL APPEND PROPERTY OPEN_SPIEL_OBJECT_LIBRARIES open_spiel_all_games)
 
+add_library(open_spiel_batched_env_objs OBJECT
+  batched_env.cc
+  batched_env.h
+)
+target_link_libraries(open_spiel_batched_env_objs PUBLIC
+  open_spiel::open_spiel
+  absl::strings
+  absl::span
+)
+add_library(open_spiel_batched_env INTERFACE)
+target_link_libraries(open_spiel_batched_env INTERFACE
+  open_spiel_batched_env_objs
+  $<TARGET_OBJECTS:open_spiel_batched_env_objs>
+)
+add_library(open_spiel::batched_env ALIAS open_spiel_batched_env)
+set_property(GLOBAL APPEND PROPERTY OPEN_SPIEL_OBJECT_LIBRARIES open_spiel_batched_env)
+
 add_library(open_spiel_action_struct_tests_objs OBJECT
   tests/action_struct_tests.cc
   tests/action_struct_tests.h
@@ -139,6 +156,16 @@ target_link_libraries(open_spiel_spiel_test PRIVATE
   open_spiel::utils::nlohmann_json
 )
 add_test(NAME spiel_test COMMAND open_spiel_spiel_test)
+
+add_executable(open_spiel_batched_env_test
+  tests/batched_env_test.cc
+)
+target_link_libraries(open_spiel_batched_env_test PRIVATE
+  open_spiel::batched_env
+  open_spiel::open_spiel
+  open_spiel::games::euchre::euchre
+)
+add_test(NAME batched_env_test COMMAND open_spiel_batched_env_test)
 
 add_executable(open_spiel_action_view_test
   tests/action_view_test.cc

@@ -208,6 +208,21 @@ cc_library(
     alwayslink = 1,
 )
 
+# N episodes of a game stepped together with contiguous output buffers, for RL.
+cc_library(
+    name = "batched_env",
+    srcs = ["batched_env.cc"],
+    hdrs = ["batched_env.h"],
+    copts = ["-fexceptions"],
+    features = ["-use_header_modules"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":open_spiel",
+        "@abseil-cpp//absl/strings",
+        "@abseil-cpp//absl/types:span",
+    ],
+)
+
 cc_library(
     name = "action_struct_tests",
     srcs = ["tests/action_struct_tests.cc"],
@@ -271,6 +286,17 @@ cc_test(
         "@abseil-cpp//absl/strings",
         "@nlohmann_json//:json",
         "//open_spiel/utils:nlohmann_json",
+    ],
+)
+
+cc_test(
+    name = "batched_env_test",
+    size = "medium",
+    srcs = ["tests/batched_env_test.cc"],
+    deps = [
+        ":batched_env",
+        ":open_spiel",
+        "//open_spiel/games/euchre",
     ],
 )
 

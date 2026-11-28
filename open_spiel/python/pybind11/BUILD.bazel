@@ -142,6 +142,18 @@ pybind_library(
 )
 
 pybind_library(
+    name = "batched_env",
+    srcs = ["batched_env.cc"],
+    hdrs = ["batched_env.h"],
+    deps = [
+        ":pybind11",
+        "//open_spiel",
+        "//open_spiel:batched_env",
+        "@abseil-cpp//absl/strings",
+    ],
+)
+
+pybind_library(
     name = "algorithms_corr_dist",
     srcs = ["algorithms_corr_dist.cc"],
     hdrs = ["algorithms_corr_dist.h"],
@@ -612,6 +624,7 @@ pybind_extension(
         ":algorithms_corr_dist",
         ":algorithms_infostate_tree",
         ":algorithms_trajectories",
+        ":batched_env",
         ":bots",
         ":evaluation_elo",
         ":evaluation_sco",

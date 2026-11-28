@@ -189,6 +189,7 @@ class EuchreState : public State {
   Player Dealer() const { return dealer_; }
 
   Phase CurrentPhase() const { return phase_; }
+  int PhaseId() const override { return static_cast<int>(phase_); }
 
   int CurrentTrickIndex() const {
     return std::min(num_cards_played_ / num_active_players_,

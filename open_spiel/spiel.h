@@ -688,6 +688,11 @@ class State {
   }
   void HistoryTensor(Player player, std::vector<float>* values) const;
 
+  // Game-defined integer id of the current phase of play (e.g. bidding or
+  // card play), or -1 for games without phases. Lets batched environments
+  // report the phase without going through game-specific Python bindings.
+  virtual int PhaseId() const { return -1; }
+
   // We have functions for observations which are parallel to those for
   // information states. An observation should have the following properties:
   //  - It has at most the same information content as the information state

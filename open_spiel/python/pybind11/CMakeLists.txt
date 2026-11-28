@@ -163,6 +163,26 @@ if(OPEN_SPIEL_BUILD_WITH_PYTHON)
 endif()
 
 if(OPEN_SPIEL_BUILD_WITH_PYTHON)
+  add_library(open_spiel_python_pybind11_batched_env_objs OBJECT
+    batched_env.cc
+    batched_env.h
+  )
+  target_link_libraries(open_spiel_python_pybind11_batched_env_objs PUBLIC
+    open_spiel::python::pybind11::pybind11
+    open_spiel::open_spiel
+    open_spiel::batched_env
+    absl::strings
+    open_spiel_ext::pybind11
+  )
+  add_library(open_spiel_python_pybind11_batched_env INTERFACE)
+  target_link_libraries(open_spiel_python_pybind11_batched_env INTERFACE
+    open_spiel_python_pybind11_batched_env_objs
+    $<TARGET_OBJECTS:open_spiel_python_pybind11_batched_env_objs>
+  )
+  add_library(open_spiel::python::pybind11::batched_env ALIAS open_spiel_python_pybind11_batched_env)
+endif()
+
+if(OPEN_SPIEL_BUILD_WITH_PYTHON)
   add_library(open_spiel_python_pybind11_algorithms_corr_dist_objs OBJECT
     algorithms_corr_dist.cc
     algorithms_corr_dist.h
@@ -905,6 +925,7 @@ if(OPEN_SPIEL_BUILD_WITH_PYTHON)
     open_spiel::python::pybind11::algorithms_corr_dist
     open_spiel::python::pybind11::algorithms_infostate_tree
     open_spiel::python::pybind11::algorithms_trajectories
+    open_spiel::python::pybind11::batched_env
     open_spiel::python::pybind11::bots
     open_spiel::python::pybind11::evaluation_elo
     open_spiel::python::pybind11::evaluation_sco
